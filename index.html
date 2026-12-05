@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{margin:0;padding:0;box-sizing:-webkit-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#000;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei",sans-serif}
+html,body{height:100%;background:#000;font-family:"Noto Sans CJK SC","Source Han Sans CN","HarmonyOS Sans SC","HONOR Sans CN","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body.f-sys{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","HONOR Sans CN","PingFang SC","Microsoft YaHei",sans-serif}}
 body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 :root{--acc:#3b82f6;--acc-soft:rgba(59,130,246,.16);--fs:1;--ink:#111;--sub:#8a8a8e;--line:rgba(60,60,67,.14);--card:#fff;--page:#f2f2f5;--bubbleMe:#3b82f6;--bubbleAlpha:1;--mask:.28;--homeIcon:rgba(255,255,255,.16)}
 body.dark{--ink:#f2f2f7;--sub:#98989f;--line:rgba(255,255,255,.13);--card:#1c1c20;--page:#0b0b0f}
@@ -85,7 +86,7 @@ body.dark .dock{background:rgba(60,60,70,.4)}
 .av.big{width:74px;height:74px;border-radius:16px;flex-basis:74px;font-size:26px}
 .btnBig{display:block;width:100%;padding:14px;border:0;border-radius:13px;background:var(--acc);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin:10px 0}
 .btnBig.ghost{background:var(--card);color:var(--acc);box-shadow:0 1px 0 var(--line)}
-.btnBig.warn{background:#ff3b30}
+.btnBig.warn{background:var(--acc)}
 .btnBig:active{opacity:.8}
 textarea,input[type=text],input[type=number],input[type=password],input[type=date],input[type=time],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:15px;font-family:inherit;outline:0;-webkit-user-select:text;user-select:text}
 textarea{min-height:92px;resize:vertical;line-height:1.55}
@@ -112,8 +113,8 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 .msg .bub{background:rgba(255,255,255,var(--bubbleAlpha));color:#111;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 body.dark .msg .bub{background:rgba(46,46,52,var(--bubbleAlpha));color:#f2f2f7}
 .msg.me .bub{background:var(--acc);color:#fff}
-.bub i{font-style:italic;opacity:.82}
-.bub .aside{opacity:.62;font-size:.94em}
+.bub i{font-style:italic;opacity:.66}
+.bub .aside{opacity:.6;font-size:.95em}
 .bub b{font-weight:700}
 .typing .bub{display:inline-flex;gap:4px;padding:13px 14px}
 .typing .bub s{width:6px;height:6px;border-radius:50%;background:var(--sub);display:block;animation:bl 1.2s infinite}
@@ -126,16 +127,16 @@ body.dark .comp{background:rgba(24,24,28,.8)}
 .send svg{width:19px;height:19px}
 .hint{flex:0 0 auto;font-size:12px;color:var(--sub);text-align:center;padding:5px;z-index:2;background:inherit}
 /* 通用浮层 */
-#mask{position:absolute;inset:0;background:rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+#mask{position:absolute;inset:0;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.25s;z-index:80}
 #mask.on{opacity:1;pointer-events:auto}
-#sheet{position:absolute;left:0;right:0;bottom:0;z-index:90;transform:translateY(110%);transition:transform .3s cubic-bezier(.3,.9,.3,1);padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:rgba(120,120,128,.24);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-#sheet.on{transform:translateY(0)}
-#sheet .grp{background:var(--card);border-radius:13px;overflow:hidden;margin-bottom:8px}
-#sheet .it{padding:14px;text-align:center;font-size:16px;border-bottom:1px solid var(--line);cursor:pointer}
+#sheet{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(320px,calc(100% - 28px));z-index:90;transform:translate(-50%,120%);transition:transform .3s cubic-bezier(.3,.9,.3,1);padding:6px;border-radius:20px;background:rgba(120,120,128,.3);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#sheet.on{transform:translate(-50%,0)}
+#sheet .grp{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:6px}
+#sheet .it{padding:11px 12px;text-align:center;font-size:14.5px;border-bottom:1px solid var(--line);cursor:pointer}
 #sheet .it:last-child{border-bottom:0}
-#sheet .it.d{color:#ff3b30}
+#sheet .it.d{color:var(--acc)}
 #sheet .it.c{font-weight:600}
-#sheet .it.h{color:var(--sub);font-size:13px;padding:9px}
+#sheet .it.h{color:var(--sub);font-size:12.5px;padding:8px}
 #panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:92;background:var(--page);transform:translateY(100%);transition:transform .3s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}
 #panel.on{transform:translateY(0)}
 #cc{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;left:8px;z-index:95;background:rgba(50,50,60,.55);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border-radius:28px;padding:18px 14px 22px;color:#fff;transform:translateY(-125%);transition:transform .35s cubic-bezier(.3,.9,.3,1);box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -204,7 +205,7 @@ body.dark .comp{background:rgba(24,24,28,.8)}
 var DEF={
   settings:{apiBase:"https://api.deepseek.com",apiKey:"",model:"deepseek-chat",temp:1.1,maxCtx:40,injectMax:8,fs:1,dark:false,
     color:"#3b82f6",wallpaper:"",lockQuote:"",chatBg:{type:"none",img:"",color:"#3b82f6",mask:.28,alpha:1},aiBall:true,
-    sys:"你扮演 {{char}}，与 {{user}} 进行沉浸式角色扮演对话。\n【角色设定】{{persona}}\n【对话风格示例】{{example}}\n【世界观】{{scenario}}\n【关于 {{user}}】{{me}}\n【当前世界设定】{{lore}}\n规则：1) 始终保持 {{char}} 的人设与语气，绝不跳出角色、绝不以 AI 身份说话；2) 用 *斜体* 描写动作与神态，用引号写说出的台词，不替 {{user}} 说话或行动；3) 每次回复 2 到 4 段，主动推动剧情，留下可以接话的钩子；4) 不重复自己上一轮的句式与用词。"},
+    sys:"你扮演 {{char}}，与 {{user}} 进行沉浸式角色扮演对话。\n【角色设定】{{persona}}\n【对话风格示例】{{example}}\n【世界观】{{scenario}}\n【关于 {{user}}】{{me}}\n【当前世界设定】{{lore}}\n规则：1) 全程保持 {{char}} 的人设与语气，绝不跳出角色、绝不以 AI 身份说话；2) 格式必须严格区分：说出口的话用引号，其余一切（动作、神态、心理活动、环境、旁白）一律写在（）里。正确示例：她（她把伞收起来，指尖有点凉，忽然很想哭）\"外面下雨了。\"；错误示例：她把伞收起来心里很难受\"外面下雨了。\"；3) 只写 {{char}} 自己能知道的事，不替 {{user}} 说话或行动；4) 每次回复 2 到 4 段，主动推进剧情，留下可接话的钩子；5) 不重复上一轮的句式与用词。"},
   chars:[],sessions:[],lore:[],notes:[],schedules:[],bell:[],periodMarks:[],diary:[],pomo:{done:[]},ballPos:{x:0,y:0}
 };
 var S=load();
@@ -220,10 +221,15 @@ var IMGS={},db=null,DBOK=(function(){try{return !!window.indexedDB}catch(e){retu
 function lsKeys(){var a=[],i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('mpimg_')===0)a.push(k)}}catch(e){}return a}
 function lsPut(id,data){try{localStorage.setItem('mpimg_'+id,data);return Promise.resolve(id)}catch(e){delete IMGS[id];toast('本地存储空间已满，请先删掉一些图片');return Promise.reject(e)}}
 function idb(){return new Promise(function(res,rej){if(db)return res(db);var q=indexedDB.open("mp_img",1);q.onupgradeneeded=function(){q.result.createObjectStore("imgs")};q.onsuccess=function(){db=q.result;res(db)};q.onerror=function(){rej(q.error)}})}
-function imgPut(id,data){IMGS[id]=data;if(!DBOK)return lsPut(id,data);return idb().then(function(d){return new Promise(function(res){var t=d.transaction("imgs","readwrite");t.objectStore("imgs").put(data,id);t.oncomplete=function(){res(id)};t.onerror=function(){res(id)}})}).catch(function(){DBOK=false;return lsPut(id,data)})}
-function imgDel(id){delete IMGS[id];if(!DBOK){try{localStorage.removeItem("mpimg_"+id)}catch(e){}return}idb().then(function(d){try{var t=d.transaction("imgs","readwrite");t.objectStore("imgs").delete(id)}catch(e){}}).catch(function(){})}
-function imgLoadAll(){var p=DBOK?idb().then(function(d){return new Promise(function(res){var out={},t=d.transaction("imgs"),st=t.objectStore("imgs"),rq=st.openCursor();rq.onsuccess=function(e){var c=e.target.result;if(c){out[c.key]=c.value;c.continue()}else{IMGS=Object.assign(IMGS,out);res()}};rq.onerror=function(){res()}})}).catch(function(){DBOK=false}):Promise.resolve();return p.then(function(){lsKeys().forEach(function(k){IMGS[k.slice(6)]=localStorage.getItem(k)})})}
-function img(id){return id?(IMGS[id]||""):id}
+function imgPut(id,data){IMGS[id]=data;toBlobUrl(id,data);if(!DBOK)return lsPut(id,data);return idb().then(function(d){return new Promise(function(res){var t=d.transaction("imgs","readwrite");t.objectStore("imgs").put(data,id);t.oncomplete=function(){res(id)};t.onerror=function(){res(id)}})}).catch(function(){DBOK=false;return lsPut(id,data)})}
+function imgDel(id){try{if(BLOBS[id]){URL.revokeObjectURL(BLOBS[id]);delete BLOBS[id]}}catch(e){}delete IMGS[id];if(!DBOK){try{localStorage.removeItem("mpimg_"+id)}catch(e){}return}idb().then(function(d){try{var t=d.transaction("imgs","readwrite");t.objectStore("imgs").delete(id)}catch(e){}}).catch(function(){})}
+function imgLoadAll(){var p=DBOK?idb().then(function(d){return new Promise(function(res){var out={},t=d.transaction("imgs"),st=t.objectStore("imgs"),rq=st.openCursor();rq.onsuccess=function(e){var c=e.target.result;if(c){out[c.key]=c.value;c.continue()}else{IMGS=Object.assign(IMGS,out);res()}};rq.onerror=function(){res()}})}).catch(function(){DBOK=false}):Promise.resolve();return p.then(function(){lsKeys().forEach(function(k){IMGS[k.slice(6)]=localStorage.getItem(k)});Object.keys(IMGS).forEach(function(k){if(IMGS[k]&&!BLOBS[k])toBlobUrl(k,IMGS[k])})})}
+var BLOBS={};
+function toBlobUrl(id,data){try{var t=String(data);if(t.indexOf("data:")!==0){BLOBS[id]=t;return}
+var parts=t.split(",");var mime=(parts[0].slice(5).split(";")[0])||"image/jpeg";
+var b64=String(parts[1]||"").replace(/[^A-Za-z0-9+\/=]/g,"");var bin=atob(b64);var u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){u8[i]=bin.charCodeAt(i)}
+BLOBS[id]=URL.createObjectURL(new Blob([u8],{type:mime}))}catch(e){BLOBS[id]=String(data).replace(/"/g,"")}}
+function img(id){if(!id)return "";var v=BLOBS[id]||IMGS[id]||"";return v.indexOf("data:")===0?v.replace(/"/g,""):v}
 function pickImage(cb,max,quality){
   var inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=function(){
     var f=inp.files&&inp.files[0];if(!f)return;
@@ -276,7 +282,16 @@ function closeSheet(){$("#sheet").classList.remove("on");$("#mask").classList.re
 function panel(html){var p=$("#panel");p.innerHTML=html;p.classList.add("on");$("#mask").classList.add("on");p.scrollTop=0}
 function closePanel(){$("#panel").classList.remove("on");$("#mask").classList.remove("on")}
 $("#mask").onclick=function(){closeSheet();if($("#cc").classList.contains("on"))$("#cc").classList.remove("on");};
-function confirmDo(msg,cb){sheetMap({ok:{t:msg,d:1,k:"ok"},x:{t:"取消",k:"x"}});sheet._m={ok:cb}}
+function confirmDo(msg,cb){
+  var old=document.getElementById("dlgBox");if(old)old.remove();
+  var box=document.createElement("div");box.id="dlgBox";box.className="dlgwrap";
+  box.innerHTML='<div class="dlg"><div class="dt">'+esc(msg)+'</div><div class="db"><button class="dl">取消</button><button class="dok">确定</button></div></div>';
+  $("#phone").appendChild(box);
+  function close(){if(box.animate)box.animate([{opacity:1},{opacity:0}],{duration:160});setTimeout(function(){if(box.parentNode)box.remove()},170)}
+  box.querySelector(".dl").onclick=close;
+  box.querySelector(".dok").onclick=function(){close();if(cb)cb()};
+  box.onclick=function(e){if(e.target===box)close()};
+}
 </script>
 <script>
 "use strict";
@@ -287,6 +302,8 @@ function applyTheme(){
   r.setProperty("--acc",s.color);r.setProperty("--acc-soft",hexRgba(s.color,.16));
   r.setProperty("--bubbleMe",s.color);r.setProperty("--fs",s.fs);
   document.body.classList.toggle("dark",!!s.dark);
+  document.body.classList.toggle("f-sys",s.font==="sys");
+  document.body.classList.toggle("f-std",s.font!=="sys");
   var w=$("#wall");
   w.style.backgroundImage=s.wallpaper?("url("+img(s.wallpaper)+")"):"none";
   var lk=$("#wallLk");if(lk)lk.style.backgroundImage=s.lockWall?("url("+img(s.lockWall)+")"):"none";
@@ -578,7 +595,7 @@ VIEWS.chatlist=function(){
      '<div class="lab"><b>'+esc(s.title||c.name||"未命名")+(s.pinned?' <span class="tag">置顶</span>':"")+'</b><small>'+esc(last.slice(0,34))+'</small></div>'+
      '<span class="chev">'+svg("chev")+'</span></div>'}).join("")+'</div>'
    :'<div class="empty">还没有对话<br>先建一个角色，再开一段剧情</div>';
-  return nav("聊天",'<div style="display:flex;flex:0 0 88px;justify-content:flex-end"><button class="btn" onclick="newSess()">'+svg("plus")+'</button><button class="btn" style="width:auto;flex:0 0 auto;font-size:14px" onclick="go(\'chars\')">角色</button></div>')
+  return nav("聊天",'<div style="display:flex;flex:0 0 88px;justify-content:flex-end"><button class="btn" onclick="addMenu()">'+svg("plus")+'</button><button class="btn" style="width:auto;flex:0 0 auto;font-size:14px" onclick="go(\'chars\')">角色</button></div>')
    +'<div class="abody">'+body+(S.chars.length?"":'<button class="btnBig" onclick="editChar(\'new\')">新建第一个角色</button>')+'</div>';
 };
 VIEWS.chatlist.after=function(el){
@@ -651,7 +668,8 @@ function editChar(id){
    +'<div class="fld"><label>我和这个角色的关系</label><input type="text" id="ceMeRel" value="'+esc((c.me&&c.me.relation)||"")+'" placeholder="例：暗恋对象 / 上司 / 哥哥"></div>'
    +'<div class="sec">挂载世界书</div><div>'+(books||'<span style="color:var(--sub);font-size:13px">还没有世界书，可先跳过</span>')+'</div>'
    +'<div class="sec">聊天背景</div><div id="ceBg">'+bgPicker(c)+'</div>'
-   +'<button class="btnBig" onclick="saveChar(\''+c.id+'\','+(isNew?1:0)+')">保存</button>'
+   +'<button class="btnBig" onclick="saveCharAndNew(\''+c.id+'\','+(isNew?1:0)+')">保存并新建对话</button>'
+   +'<button class="btnBig ghost" onclick="saveChar(\''+c.id+'\','+(isNew?1:0)+')">仅保存，先不开对话</button>'
    +'<button class="btnBig ghost" onclick="exportChar(\''+c.id+'\')">导出这个角色</button>'
    +'<button class="btnBig warn" onclick="closePanel()">关闭</button>');
   $$("#panel [data-b]").forEach(function(el){el.onclick=function(){el.classList.toggle("on")}});
@@ -662,8 +680,8 @@ function bgPicker(c){
   return '<div>'+opts.map(function(o){return '<span class="chip'+(b.type===o[0]?" on":"")+'" data-bg="'+o[0]+'">'+o[1]+'</span>'}).join("")+'</div>'
    +'<div id="ceBgImg" style="margin-top:8px">'+(b.type==="img"&&b.img?'<img src="'+img(b.img)+'" style="width:84px;border-radius:10px">':'<span style="color:var(--sub);font-size:13px">选「相册上传一张」后从相册选图</span>')+'</div>';
 }
-function pickAv(cid){var c=charById(cid)||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.avatar=id;save();toast("头像已换");closePanel();if(STACK[STACK.length-1].v!=="home")renderView(false)})},512,.82)}
-function pickMeAv(cid){var c=charById(cid);if(!c)return;c.me=c.me||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.me.avatar=id;save();toast("我的头像已换");closePanel();if(STACK[STACK.length-1].v!=="home")renderView(false)})},512,.82)}
+function pickAv(cid){var c=charById(cid)||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.avatar=id;save();toast("头像已换，接着填下面就行，不用重进");var el=$("#ceAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
+function pickMeAv(cid){var c=charById(cid);if(!c)return;c.me=c.me||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.me.avatar=id;save();toast("我的头像已换，不用重进");var el=$("#ceMeAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
 function saveChar(cid,isNew){
   var c=isNew?{id:cid,me:{}}:charById(cid);if(!c)return;
   c.name=($("#ceName").value||"").trim()||"未命名角色";
@@ -693,7 +711,7 @@ VIEWS.chat=function(sid){
   var c=charById(s.charId)||{name:"未知角色",me:{}};
   var bg=resolveBg(c);
   var bs=S.settings.chatBg||{};
-  var style=bg.img?('background-image:url("'+bg.img+'");background-size:cover;background-position:center'):("background:"+(bg.color||"var(--page)"));
+  var style=bg.img?('background-image:url('+bg.img+');background-size:cover;background-position:center'):("background:"+(bg.color||"var(--page)"));
   return '<div class="chatwrap"><div class="cbg" style="'+style+';--mask:'+((c.bg&&c.bg.mask!=null)?c.bg.mask:(bs.mask!=null?bs.mask:.28))+'"></div>'
    +'<div class="nav" style="background:transparent"><button class="btn" onclick="toHome()">'+svg("back")+'</button>'
    +'<div class="t">'+esc(s.title||c.name)+'</div><button class="btn" style="flex:0 0 44px" onclick="chatMore(\''+s.id+'\')">'+svg("more")+'</button></div>'
@@ -808,7 +826,7 @@ function previewLore(c,s){
   var hits=loreHit(c,lastU?lastU.content:"",true);
   var lim=S.settings.injectMax;
   panel('<h3 style="font-size:19px">世界书命中预览</h3><div style="color:var(--sub);font-size:13px;margin:8px 0 14px">触发句：'+esc(lastU?lastU.content.slice(0,50):"（还没有你的消息）")+' · 本轮最多注入 '+lim+' 条</div>'
-   +(hits.length?hits.map(function(h,i){return '<div class="card" style="padding:12px 14px;margin:8px 0"><div style="font-size:12px;color:var(--sub)">'+esc(h.book)+' · '+(h.kw==="常驻"?"常驻":"命中「'+esc(h.kw)+'」")+' · 优先级 '+h.p+(i>=lim?' <span class="tag" style="background:rgba(255,59,48,.14);color:#ff3b30">超出上限，不注入</span>':"")+'</div><div style="margin-top:6px;line-height:1.6;font-size:14px">'+esc(h.e.content)+'</div></div>'}).join("")
+   +(hits.length?hits.map(function(h,i){return '<div class="card" style="padding:12px 14px;margin:8px 0"><div style="font-size:12px;color:var(--sub)">'+esc(h.book)+' · '+(h.kw==="常驻"?"常驻":"命中「'+esc(h.kw)+'」")+' · 优先级 '+h.p+(i>=lim?' <span class="tag" style="background:rgba(255,59,48,.14);color:var(--acc)">超出上限，不注入</span>':"")+'</div><div style="margin-top:6px;line-height:1.6;font-size:14px">'+esc(h.e.content)+'</div></div>'}).join("")
     :'<div class="empty">没有任何条目命中<br>检查关键词是否写在正文里，或把条目改成「常驻」</div>')
    +'<button class="btnBig" onclick="closePanel()">关闭</button>');
 }
@@ -1073,7 +1091,7 @@ VIEWS.cal=function(){
   var h=nav("日历",'<button class="btn" style="width:auto;flex:0 0 auto;font-size:14px" onclick="periodPanel()">经期</button>')
    +'<div class="abody"><div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">'
    +'<button class="btn" onclick="calMv(-1)">‹</button><b style="font-size:16px">'+y+" 年 "+(m+1)+" 月"+'</b><button class="btn" onclick="calMv(1)">›</button></div>';
-  h+='<div class="legend"><b><s style="background:#ff6b81"></s>已记录</b><b><s style="background:rgba(255,107,129,.24)"></s>预测</b><b><s style="background:rgba(52,199,89,.22)"></s>易孕窗口</b><b><s style="background:var(--acc);border-radius:50%"></s>有日记</b></div>';
+  h+='<div class="legend"><b><s style="background:#ff6b81"></s>已记录</b><b><s style="background:rgba(255,107,129,.24)"></s>预测</b><b><s style="background:var(--acc);border-radius:50%"></s>有日记</b></div>';
   h+='<div class="cal">'+["日","一","二","三","四","五","六"].map(function(x){return '<div class="h">'+x+'</div>'}).join("");
   cells.forEach(function(ds){
     if(!ds){h+='<div class="day out"></div>';return}
@@ -1082,9 +1100,7 @@ VIEWS.cal=function(){
     if(inReal)cls.push("p");
     else{
       if(st.ok&&st.next.some(function(n){return ds>n&&ds<=addDays(n,st.dur)}))cls.push("pr");
-      else if(st.ok&&ds>=st.fertile[0]&&ds<=st.fertile[1])cls.push("f");
       if(st.ok&&st.next.indexOf(ds)>=0)lab="预";
-      if(st.ok&&ds===st.ov)lab="排";
     }
     if(ds===ti)cls.push("today");
     if(S.diary.some(function(x){return x.date===ds}))cls.push("d");
@@ -1214,7 +1230,7 @@ VIEWS.settings=function(){
   +'<div class="sec">数据（全在本机浏览器）</div><div class="card">'
    +'<div class="row" onclick="exportAll()"><div class="lab"><b>导出全部数据</b><small>换设备就靠它</small></div><span class="chev">'+svg("chev")+'</span></div>'
    +'<div class="row" onclick="importJson(0)"><div class="lab"><b>从备份文件导入</b></div><span class="chev">'+svg("chev")+'</span></div>'
-   +'<div class="row" onclick="wipeAll()"><div class="lab"><b style="color:#ff3b30">清空全部数据</b></div></div>'
+   +'<div class="row" onclick="wipeAll()"><div class="lab"><b style="color:var(--acc)">清空全部数据</b></div></div>'
    +'</div>'
   +'<div class="sec">装到手机桌面</div><div style="line-height:1.8;font-size:13.5px;color:var(--sub);padding:4px 4px 24px">iPhone：用 Safari 打开这个页面 → 底部分享按钮 → 「添加到主屏幕」。之后它就是独立图标、全屏运行，没有浏览器地址栏。<br>安卓：Chrome 菜单 → 「添加到主屏幕 / 安装应用」。<br><br>三件事说在前面：它不能在后台主动找你说话，只能在你回到页面的那一刻开口；iPhone 上状态栏的电量和信号是装饰；能聊到什么尺度由 DeepSeek 自己的审核决定，界面控制不了。页面用 file:// 直接双击打开时，图片和存储可能被浏览器限制，建议放到静态托管上用。</div>'
   +'</div>';
@@ -1258,6 +1274,8 @@ function boot(){
   if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
   prios();curSched();if(!S.schedId)S.schedId=S.schedules[0].id;
   if(!S.settings.chatBg)S.settings.chatBg={type:"none",mask:.28,alpha:1};
+  if(!S.settings.font)S.settings.font="std";
+  if(!S.settings.sys||S.settings.sys.indexOf("用 *斜体* 描写动作与神态")>=0){S.settings.sys=DEF.settings.sys;save()}
   imgLoadAll().then(function(){
     applyTheme();renderHome();initLock();initCC();tick();applyHomeIcon();
     $("#lock").hidden=false;
@@ -1276,6 +1294,12 @@ function wipeAll(){
 }
 boot();
 </script>
+<script>
+"use strict";
+function setFontMode(m){S.settings.font=(m==="sys"?"sys":"std");applyTheme();save();renderView(false);toast(m==="sys"?"已改为跟随系统字体":"已改为标准黑体")}
+function saveCharAndNew(cid,isNew){saveChar(cid,isNew);if(charById(cid))createSess(cid)}
+function addMenu(){sheet([{t:"新建角色",k:"nc"},{t:"新建对话（选已有角色）",k:"ns"}]);sheet._m={nc:function(){editChar("new")},ns:function(){newSess()}}}
+</script>
 </body>
 </html>
 <style>
@@ -1286,9 +1310,9 @@ boot();
 .brow .mid{flex:1;min-width:0}
 .brow .mid input{padding:8px 10px;font-size:14.5px}
 .brow .ops{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-.mini{padding:6px 10px;border-radius:9px;border:0;background:var(--acc-soft);color:var(--acc);font-size:12.5px;cursor:pointer}
-.mini.g{background:transparent;color:var(--sub);box-shadow:0 1px 0 var(--line)}
-.prev{width:100%;height:150px;border-radius:15px;background-size:cover;background-position:center;background-color:var(--card);box-shadow:0 1px 0 var(--line);position:relative;overflow:hidden}
+.mini{padding:6px 10px;border-radius:9px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;cursor:pointer}
+.mini.g{color:var(--sub)}
+.prev{width:100%;height:150px;border-radius:15px;background-size:cover;background-position:center;background-color:transparent;box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
 .prev i{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;font-style:normal;font-size:12px;color:#fff;background:rgba(0,0,0,.4);text-align:center}
 .swatch{display:inline-block;width:19px;height:19px;border-radius:6px;background:var(--acc);vertical-align:-4px;margin-right:6px}
 </style>
@@ -1346,6 +1370,7 @@ VIEWS.beautify=function(){
   h+='<div class="sec">显示</div><div class="card">'
    +'<div class="brow"><div class="mid"><div style="font-size:14.5px">深色模式</div></div><span class="chip'+(s.dark?" on":"")+'" onclick="S.settings.dark=!S.settings.dark;applyTheme();save();renderView(false)" style="margin:0">'+(s.dark?"开":"关")+'</span></div>'
    +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字号 '+s.fs.toFixed(2)+'</div><input type="range" min="0.85" max="1.25" step="0.05" value="'+s.fs+'" oninput="S.settings.fs=+this.value;applyTheme();save()" style="margin-top:8px"></div></div>'
+   +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字体</div><div style="margin-top:7px"><span class="chip'+(s.font!=="sys"?" on":"")+'" onclick="setFontMode(\'std\')" style="margin:0 8px 0 0">标准黑体</span><span class="chip'+(s.font==="sys"?" on":"")+'" onclick="setFontMode(\'sys\')" style="margin:0">跟随系统</span></div><div style="font-size:11.5px;color:var(--sub);margin-top:6px">选标准黑体：网页固定用黑体，不受手机字体影响。选跟随系统：跟着手机系统字体走，你手机设的是手写体所以会变手写体</div></div></div>'
    +'<div class="brow"><div class="mid"><div style="font-size:14.5px">聊天气泡默认不透明度</div><input type="range" id="btA" min="0.35" max="1" step="0.05" value="'+((s.chatBg&&s.chatBg.alpha!=null)?s.chatBg.alpha:1)+'" style="margin-top:8px"></div></div>'
    +'</div>';
   h+='<div class="sec">桌面图标（每个都能换）</div><div class="card">'+APPS.map(function(a,i){
@@ -1357,7 +1382,7 @@ VIEWS.beautify=function(){
    +'</div>';
   h+='<div class="sec">手机主屏幕图标</div><div class="card"><div class="brow">'
    +'<div class="box" data-up="__home" style="'+(s.homeIcon?("background-image:url("+img(s.homeIcon)+");background-size:cover"):"background:linear-gradient(160deg,#f6a8dd,#a06bf0)")+'">'+(s.homeIcon?"":svg("brush"))+'</div>'
-   +'<div class="mid"><div style="font-size:14px">添加到主屏幕时那个图标</div><div style="font-size:11.5px;color:var(--sub);margin-top:5px">iPhone 需要删掉旧图标后重新「添加到主屏幕」才会换</div></div>'
+   +'<div class="mid"><div style="font-size:14px">添加到主屏幕时那个图标</div><div style="font-size:11.5px;color:var(--sub);margin-top:5px">说实话：安卓添加到主屏幕读的是服务器上的图标文件，这里改了不生效；iPhone 可能生效（需删掉旧图标后重新添加）</div></div>'
    +'<div class="ops"><button class="mini" data-up="__home">换图</button><button class="mini g" data-rs="__home">还原</button></div></div></div>';
   h+='<button class="btnBig ghost" onclick="resetAllIcons()">全部图标和名称还原默认</button>'
    +'<div style="line-height:1.7;font-size:13px;color:var(--sub);padding:12px 4px">壁纸、图标、主题色都存在你这台设备里，跟着「设置 → 导出全部数据」一起备份。图标建议用正方形图，会自动居中裁切。</div></div>';
@@ -1420,6 +1445,14 @@ body.dark .skcard{color:#f2f2f7;border-color:rgba(255,255,255,.3)}
 .shtop span{font-size:12px;color:var(--sub)}
 .glassprev{width:54px;height:54px;border-radius:14px;flex:0 0 54px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
  border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:11px}
+
+.dlgwrap{position:absolute;inset:0;z-index:96;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;animation:dlgIn .18s}
+@keyframes dlgIn{from{opacity:0}}
+.dlg{width:min(300px,calc(100% - 44px));background:var(--card);border-radius:18px;padding:20px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.dlg .dt{font-size:15.5px;line-height:1.6;text-align:center;color:var(--ink)}
+.dlg .db{display:flex;gap:10px;margin-top:18px}
+.dlg .db button{flex:1;padding:11px;border:0;border-radius:12px;font-size:15px;cursor:pointer;background:transparent;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.dlg .db .dok{background:var(--acc);color:#fff;box-shadow:none;font-weight:600}
 </style>
 <script>
 "use strict";
@@ -1437,7 +1470,7 @@ function schedStyle(){
 }
 VIEWS.sched=function(){
   var sc=curSched(),pr=prios(),ti=todayIdx(),ss=schedStyle();
-  var bgst=ss.bg?('background-image:url("'+ss.bg+'");background-size:cover;background-position:center;background-attachment:fixed'):("background:linear-gradient(165deg,#dfe6f5,#cfd8ee)");
+  var bgst=ss.bg?('background-image:url('+ss.bg+');background-size:cover;background-position:center'):("background:linear-gradient(165deg,#dfe6f5,#cfd8ee)");
   var today=new Date(),wd=["周日","周一","周二","周三","周四","周五","周六"][today.getDay()];
   var wk=weekNo(),mon=mondayOf();
   var h='<div class="chatwrap"><div class="cbg" style="--mask:0;'+bgst+'"></div>';
@@ -1533,7 +1566,7 @@ VIEWS.schedSet=function(){
    +S.schedules.map(function(x){return '<div class="row" data-sw="'+x.id+'"><div class="lab"><b>'+(x.id===sc.id?"✓ ":"")+esc(x.name)+'</b><small>'+Object.keys(x.cells||{}).length+' 个格子有课</small></div><span class="chev">'+svg("chev")+'</span></div>'}).join("")
    +'<div class="brow" style="gap:9px"><button class="mini" style="flex:1;padding:10px" onclick="newSched()">新建一份</button>'
    +'<button class="mini g" style="flex:1;padding:10px" onclick="renameSched()">改当前名字</button>'
-   +'<button class="mini g" style="flex:1;padding:10px;color:#ff3b30" onclick="delSched()">删除当前</button></div></div>';
+   +'<button class="mini g" style="flex:1;padding:10px;color:var(--acc)" onclick="delSched()">删除当前</button></div></div>';
   h+='<button class="btnBig" id="sgSave">保存课表设置</button>'
    +'<div style="line-height:1.7;font-size:12.5px;color:var(--sub);padding:10px 4px 24px">课表背景图和磨砂浓度只影响课表这一页，不影响桌面壁纸。卡片颜色是按课程名自动分配的淡色，统一压在磨砂上，不用手动调色。</div></div>';
   return h;
