@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0b0b0f">
 <title>迷你手机</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <style>
 *{margin:0;padding:0;box-sizing:-webkit-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;font-family:"Noto Sans CJK SC","Source Han Sans CN","HarmonyOS Sans SC","HONOR Sans CN","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
@@ -18,7 +18,7 @@ body.f-sys{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Rob
 body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 :root{--acc:#3b82f6;--acc-soft:rgba(59,130,246,.16);--fs:1;--ink:#111;--sub:#8a8a8e;--line:rgba(60,60,67,.14);--card:#fff;--page:#f2f2f5;--bubbleMe:#3b82f6;--bubbleAlpha:1;--mask:.28;--homeIcon:rgba(255,255,255,.16)}
 body.dark{--ink:#f2f2f7;--sub:#98989f;--line:rgba(255,255,255,.13);--card:#1c1c20;--page:#0b0b0f}
-#phone{position:relative;width:100%;max-width:none;height:100vh;height:100dvh;overflow:hidden;background:var(--page);color:var(--ink);font-size:calc(15px*var(--fs));-webkit-user-select:none;user-select:none}
+#phone{position:relative;width:100%;max-width:none;height:100vh;height:100dvh;overflow:hidden;background:var(--page);color:var(--ink);font-size:15px;-webkit-user-select:none;user-select:none}
 @media (max-width:599px){#phone{border-radius:0}}@media (min-width:600px){#phone{max-width:430px;height:min(100dvh,932px);border-radius:44px;box-shadow:0 0 0 12px #111,0 30px 80px rgba(0,0,0,.6)}}
 #wall{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#dfe3ea}
 body.dark #wall{background-color:#0b0b0f}
@@ -35,7 +35,7 @@ body.showLk #wallLk{display:block}
 #sb .sig b{width:3px;background:currentColor;border-radius:1px;display:block}
 #sb .sig b:nth-child(1){height:4px}#sb .sig b:nth-child(2){height:6px}#sb .sig b:nth-child(3){height:8px}#sb .sig b:nth-child(4){height:11px}
 /* 视图层 */
-#stage{position:absolute;inset:0;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;zoom:var(--fs)}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--page);animation:pop .34s cubic-bezier(.3,.9,.3,1)}
 .view.push{animation:push .34s cubic-bezier(.3,.9,.3,1)}
 @keyframes push{from{transform:translateX(100%)}to{transform:translateX(0)}}
@@ -152,6 +152,7 @@ body.dark .comp{background:rgba(24,24,28,.8)}
 #ball{position:absolute;z-index:88;width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;display:none;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.8);touch-action:none}
 #ball.on{display:block}
 #ball .rp{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#ball .bk{position:absolute;inset:0;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600}
 #ball b{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:9px;background:rgba(0,0,0,.5);color:#fff;padding:1px 5px;border-radius:8px}
 #ball.say::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:pl 1s infinite}
 @keyframes pl{to{transform:scale(1.28);opacity:0}}
@@ -204,7 +205,7 @@ body.dark .comp{background:rgba(24,24,28,.8)}
 /* ============ 状态 ============ */
 var DEF={
   settings:{apiBase:"https://api.deepseek.com",apiKey:"",model:"deepseek-chat",temp:1.1,maxCtx:40,injectMax:8,fs:1,dark:false,
-    color:"#3b82f6",wallpaper:"",lockQuote:"",chatBg:{type:"none",img:"",color:"#3b82f6",mask:.28,alpha:1},aiBall:true,
+    color:"#3b82f6",wallpaper:"",lockQuote:"",font:"std",chatBg:{type:"none",img:"",color:"#3b82f6",mask:.28,alpha:1},aiBall:true,
     sys:"你扮演 {{char}}，与 {{user}} 进行沉浸式角色扮演对话。\n【角色设定】{{persona}}\n【对话风格示例】{{example}}\n【世界观】{{scenario}}\n【关于 {{user}}】{{me}}\n【当前世界设定】{{lore}}\n规则：1) 全程保持 {{char}} 的人设与语气，绝不跳出角色、绝不以 AI 身份说话；2) 格式必须严格区分：说出口的话用引号，其余一切（动作、神态、心理活动、环境、旁白）一律写在（）里。正确示例：她（她把伞收起来，指尖有点凉，忽然很想哭）\"外面下雨了。\"；错误示例：她把伞收起来心里很难受\"外面下雨了。\"；3) 只写 {{char}} 自己能知道的事，不替 {{user}} 说话或行动；4) 每次回复 2 到 4 段，主动推进剧情，留下可接话的钩子；5) 不重复上一轮的句式与用词。"},
   chars:[],sessions:[],lore:[],notes:[],schedules:[],bell:[],periodMarks:[],diary:[],pomo:{done:[]},ballPos:{x:0,y:0}
 };
@@ -339,6 +340,7 @@ function renderView(anim){
   st.innerHTML='<div class="view'+(anim?" push":"")+'">'+html+'</div>';
   updateSbInk();
   if(f.after)f.after(st.querySelector(".view"),cur.a);
+  try{if(window.ballShow)ballShow()}catch(e){}
 }
 function nav(title,right){
   return '<div class="nav">'+(STACK.length>1?'<button class="btn" onclick="back()">'+svg("back")+'</button>':'<span class="sp"></span>')
@@ -365,10 +367,8 @@ function lastLine(){
 }
 function renderLock(){
   var d=new Date(),nc=nextClass();
-  var q=S.settings.lockQuote||lastLine();
   $("#lock").innerHTML='<div class="clock">'+d.getHours()+":"+pad(d.getMinutes())+'</div><div class="date">'+WD[d.getDay()]+" "+(d.getMonth()+1)+"月"+d.getDate()+"日"+'</div>'
    +(nc?'<div class="card"><h4>下一节</h4><b>'+esc(nc.course)+(nc.room?" · "+esc(nc.room):"")+'</b><div style="opacity:.8;font-size:13px;margin-top:2px">'+esc(nc.start)+' — '+esc(nc.end)+' · 第'+nc.p+'节</div></div>':"")
-   +(q?'<div class="card"><h4>TA 留给你的话</h4>'+esc(q)+'</div>':"")
    +'<div class="hint">上滑解锁</div>';
 }
 function initLock(){
@@ -416,18 +416,20 @@ function renderCC(){
   $("#cc").innerHTML='<h5>主题色</h5><input type="color" value="'+s.color+'" oninput="S.settings.color=this.value;applyTheme();save()">'
   +'<h5>壁纸</h5><div class="q"><button onclick="ccWall()">上传相册壁纸</button><button onclick="ccWall(1)">清除壁纸</button></div>'
   +'<h5>显示</h5><div class="q"><button onclick="S.settings.dark=!S.settings.dark;applyTheme();save();renderCC()">'+(s.dark?"切到浅色":"切到深色")+'</button><button onclick="toHome();closeCC2()">回到桌面</button></div>'
-  +'<h5>字号 '+s.fs.toFixed(2)+'</h5><input type="range" min="0.85" max="1.25" step="0.05" value="'+s.fs+'" oninput="S.settings.fs=+this.value;applyTheme();save();this.previousElementSibling.textContent=\'字号 \'+S.settings.fs.toFixed(2)">'
+  +'<h5>字号</h5><div class="q"><button onclick="setFs(0.9)"'+(S.settings.fs<0.97?' style="background:var(--acc);color:#fff"':"")+'>小</button>'
+  +'<button onclick="setFs(1)"'+(Math.abs(S.settings.fs-1)<0.03?' style="background:var(--acc);color:#fff"':"")+'>中</button>'
+  +'<button onclick="setFs(1.15)"'+(S.settings.fs>1.03?' style="background:var(--acc);color:#fff"':"")+'>大</button></div>'
   +'<h5>更多外观</h5><div class="q"><button onclick="closeCC2();goBeautify()">打开美化 App</button><button onclick="closeCC2()">关闭</button></div>'
-  +'<h5>锁屏留言</h5><input type="text" value="'+esc(s.lockQuote)+'" placeholder="留空则自动取最新一句回复" onchange="S.settings.lockQuote=this.value;save();renderLock()">';
+  +'<h5>桌面图标</h5><div style="font-size:12px;opacity:.75;line-height:1.6">主屏幕图标用站点自带图标文件；要换图请让我替换 icons 文件后重新“添加到主屏幕”</div>';
 }
 function closeCC2(){$("#cc").classList.remove("on");$("#mask").classList.remove("on")}
 function ccWall(c){if(c){S.settings.wallpaper="";applyTheme();save();return toast("已清除壁纸")}pickImage(function(d){imgPut("wall_"+uid(),d).then(function(id){S.settings.wallpaper=id;applyTheme();save();toast("壁纸已更新")})},1400,.82)}
 /* ============ AI 层 ============ */
 function varFill(tpl,c){
   var me=c.me||{};
-  return String(tpl).replace(/\{\{char\}\}/g,c.name||"").replace(/\{\{user\}\}/g,me.name||"我")
+  return String(tpl).replace(/\{\{char\}\}/g,c.name||"").replace(/\{\{user\}\}/g,me.name||(CD&&CD.me&&CD.me.info?String(CD.me.info).split(/[，,、\s]/)[0]:"")||"我")
    .replace(/\{\{persona\}\}/g,c.persona||"").replace(/\{\{example\}\}/g,c.example||"")
-   .replace(/\{\{scenario\}\}/g,c.scenario||"").replace(/\{\{me\}\}/g,[me.name,me.bio,me.relation].filter(Boolean).join("，"))
+   .replace(/\{\{scenario\}\}/g,c.scenario||"").replace(/\{\{me\}\}/g,me.info||[me.name,me.bio,me.relation].filter(Boolean).join("，"))
    .replace(/\{\{memory\}\}/g,c.memory||"").replace(/\{\{lore\}\}/g,"__LORE__");
 }
 function loreHit(c,text,preview){
@@ -495,7 +497,7 @@ function pomoTick(){
   if(!P.run)return;
   var now=Date.now(),el=now-P.start-P.rest;
   if(el>=P.dur){pomoDone(false);return}
-  if(P.leftAt){/* 离开期间不计时，把离开时间累加 */}
+  try{if(window.ballRing)ballRing(Math.min(1,el/P.dur))}catch(e){}
   var v=$("#pRing");
   if(v&&v.dataset.on==="1"){var pc=Math.min(100,el/P.dur*100);v.style.setProperty("--p",pc.toFixed(1));
     var left=Math.max(0,P.dur-el);$("#pTxt").textContent=Math.floor(left/60000)+":"+pad(Math.round(left%60000/1000));
@@ -520,23 +522,25 @@ function pomoDone(broken){
   toast(broken?"番茄中断了":"番茄完成 · "+mins+" 分钟");
 }
 function ballShow(){
-  var c=charById(P.charId);
-  var b=$("#ball");
-  b.style.backgroundImage=c&&c.avatar?("url("+img(c.avatar)+")"):"";
-  if(!c){b.innerHTML='<div style="width:100%;height:100%;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px">专注</div><div class="rp"></div><b></b>'}
-  else b.innerHTML='<div class="rp"></div><b></b>';
+  var c=charById(P.charId),b=$("#ball");
+  if(!b)return;
+  if(!P.run||!c||(STACK.length&&STACK[STACK.length-1].v==="pomo")){b.classList.remove("on");return}
+  if(c.avatar){b.style.backgroundImage="url("+img(c.avatar)+")";b.innerHTML='<div class="rp"></div>'}
+  else{b.style.backgroundImage="";b.innerHTML='<div class="bk">'+esc((c.name||"T").slice(0,1))+'</div><div class="rp"></div>'}
   b.classList.add("on");
-  var pos=S.ballPos;if(!pos.set){pos.x=window.innerWidth-72;pos.y=window.innerHeight*0.55;pos.set=1}
+  var pos=S.ballPos||(S.ballPos={});
+  if(!pos.set){pos.x=window.innerWidth-72;pos.y=Math.round(window.innerHeight*0.72);pos.set=1}
+  pos.x=Math.max(4,Math.min(window.innerWidth-60,pos.x));
+  pos.y=Math.max(52,Math.min(window.innerHeight-68,pos.y));
   b.style.left=pos.x+"px";b.style.top=pos.y+"px";
   bindBall();
 }
 function ballHide(){$("#ball").classList.remove("on")}
 function ballRing(p){var r=$("#ball .rp");if(r)r.style.background="conic-gradient(var(--acc) "+(p*100).toFixed(1)+"%, transparent 0)"}
-function ballLabel(t){var b=$("#ball b");if(b)b.textContent=t||""}
+function ballLabel(t){/* 已废弃：球上不再显示文字 */}
 function ballSay(kind,extra){
   var c=charById(P.charId),b=$("#ball");
   var map={start:"开始专注",end:"完成了",broken:"中途放弃了",tap:"点了一下",back:"离开了"};
-  ballLabel(map[kind]||"");
   b.classList.add("say");setTimeout(function(){b.classList.remove("say")},1400);
   if(!S.settings.aiBall||!c){toast("（AI 陪伴已关闭）"+({start:"开始啦，我在。",end:"完成，真棒。",broken:"没关系，再来一次。",tap:"我在呀。",back:"回来啦。"}[kind]));return}
   var ctx=[{role:"user",content:"情境：我正"+({start:"要开始一个 "+Math.round(P.dur/60000)+" 分钟的专注番茄，任务是「"+(P.task||"未填写")+"」",end:"刚完成 "+extra+" 分钟专注番茄",broken:"中途放弃了一个专注番茄",tap:"点了一下悬浮的你的头像",back:"离开了 "+Math.round((P.lastGap||0)/60000)+" 分钟才回来"})+"。请以你的人设对我说一句当下的话。"}];
@@ -577,6 +581,7 @@ function avatarTag(o,cls){
   var s=img(o&&o.avatar);
   return '<div class="av '+(cls||"")+'"'+(s?' style="background-image:url('+s+')"':'')+'>'+(s?"":esc((o&&o.name||"?").slice(0,1)))+'</div>';
 }
+function meName(c){var i=(c&&c.me&&c.me.info)||"";return i?String(i).split(/[，,、\s]/)[0].slice(0,8):""}
 function resolveBg(c){
   var b=(c&&c.bg)||S.settings.chatBg||{type:"none"};
   if(b.type==="wallpaper")return S.settings.wallpaper?{img:img(S.settings.wallpaper)}:{solid:true};
@@ -625,7 +630,6 @@ function newSess(){
 function createSess(cid){
   var c=charById(cid);if(!c)return;
   var s={id:uid(),charId:cid,title:c.name+" · 新剧情",pinned:false,unread:false,msgs:[]};
-  if(c.greeting)s.msgs.push({id:uid(),role:"assistant",content:c.greeting,ts:Date.now()});
   S.sessions.unshift(s);save();go("chat",s.id);
 }
 /* ============ 角色管理 ============ */
@@ -639,8 +643,9 @@ VIEWS.chars=function(){
 VIEWS.chars.after=function(el){
   bindLP(el,"[data-c]",function(row){
     var c=charById(row.dataset.c);
-    sheetMap({e:{t:"编辑",k:"e"},cp:{t:"复制角色（保留人设）",k:"cp"},d:{t:"删除角色及其会话",d:1,k:"d"}});
+    sheetMap({e:{t:"编辑",k:"e"},cp:{t:"复制角色（保留人设）",k:"cp"},ex:{t:"导出这个角色",k:"ex"},d:{t:"删除角色及其会话",d:1,k:"d"}});
     sheet._m={e:function(){editChar(c.id)},cp:function(){var n=JSON.parse(JSON.stringify(c));n.id=uid();n.name=c.name+" 副本";S.chars.push(n);save();renderView(false)},
+      ex:function(){exportChar(c.id)},
       d:function(){confirmDo("删除「"+c.name+"」及其全部会话？",function(){S.chars=S.chars.filter(function(x){return x.id!==c.id});S.sessions=S.sessions.filter(function(x){return x.charId!==c.id});save();renderView(false)})}};
   });
   el.onclick=function(e){if(lpIgn())return;var r=e.target.closest("[data-c]");if(r)editChar(r.dataset.c)};
@@ -651,50 +656,61 @@ function copyMe(){
   S.chars.forEach(function(c){if(c!==src)c.me=JSON.parse(JSON.stringify(src.me||{}))});
   save();toast("已把「"+(src.me&&src.me.name||"我的信息")+"」同步到全部角色");
 }
+var CD=null,CD_NEW=false;
+function draftMe(){return CD.me||{}}
 function editChar(id){
-  var isNew=id==="new";
-  var c=isNew?{id:uid(),name:"",me:{}}:charById(id);
-  if(!c)return toast("角色不存在");
-  var books=S.lore.map(function(b){return '<label class="chip'+((c.books||[]).indexOf(b.id)>=0?" on":"")+'" data-b="'+b.id+'">'+esc(b.name)+'</label>'}).join("");
-  panel('<h3 style="font-size:19px;margin-bottom:6px">'+(isNew?"新建角色":"编辑角色")+'</h3>'
-   +'<div style="display:flex;align-items:center;gap:12px;margin:14px 0"><div class="av big" id="ceAv" onclick="pickAv(\''+c.id+'\')" style="cursor:pointer'+(c.avatar?";background-image:url("+img(c.avatar)+")":"")+'">'+(c.avatar?"":"头像")+'</div><div style="flex:1"><input type="text" id="ceName" placeholder="角色名字" value="'+esc(c.name)+'"></div></div>'
-   +'<div class="fld"><label>角色设定（性格 / 背景 / 和我的关系）</label><textarea id="cePersona" placeholder="例：她是我青梅竹马，嘴硬心软…">'+esc(c.persona||"")+'</textarea></div>'
-   +'<div class="fld"><label>对话示例（稳定语气用，可留空）</label><textarea id="ceEx" placeholder="例：\n我：你迟到了。\n她：*别过脸* 谁、谁等你了">'+esc(c.example||"")+'</textarea></div>'
-   +'<div class="fld"><label>世界观 / 场景</label><input type="text" id="ceSc" value="'+esc(c.scenario||"")+'" placeholder="例：现代都市，我们是合租室友"></div>'
-   +'<div class="fld"><label>开场白（你手写，新建会话时 TA 会先说这句）</label><textarea id="ceGreet" placeholder="留空则进会话为空白，你自己先开口">'+esc(c.greeting||"")+'</textarea></div>'
+  CD_NEW=(id==="new");
+  var src=CD_NEW?null:charById(id);
+  if(!CD_NEW&&!src)return toast("角色不存在");
+  CD=src?JSON.parse(JSON.stringify(src)):{id:uid(),name:"",me:{}};
+  CD.me=CD.me||{};
+  var meInfo=CD.me.info!==undefined?CD.me.info:[CD.me.name,CD.me.bio,CD.me.relation].filter(Boolean).join("，");
+  if(CD.me.info===undefined){CD.me.info=meInfo;delete CD.me.name;delete CD.me.bio;delete CD.me.relation;}
+  var books=S.lore.map(function(b){return '<label class="chip'+((CD.books||[]).indexOf(b.id)>=0?" on":"")+'" data-b="'+b.id+'">'+esc(b.name)+'</label>'}).join("");
+  panel('<h3 style="font-size:19px;margin-bottom:6px">'+(CD_NEW?"新建角色":"编辑角色")+'</h3>'
+   +'<div style="display:flex;align-items:center;gap:12px;margin:14px 0"><div class="av big" id="ceAv" onclick="pickAv()" style="cursor:pointer'+(CD.avatar?";background-image:url("+img(CD.avatar)+")":"")+'">'+(CD.avatar?"":"头像")+'</div><div style="flex:1"><input type="text" id="ceName" placeholder="角色名字" value="'+esc(CD.name)+'"></div></div>'
+   +'<div class="fld"><label>角色设定（性格 / 背景 / 和我的关系）</label><textarea id="cePersona" placeholder="例：她是我青梅竹马，嘴硬心软…">'+esc(CD.persona||"")+'</textarea></div>'
+   +'<div class="fld"><label>对话示例（稳定语气用，可留空）</label><textarea id="ceEx" placeholder="例：\n我：你迟到了。\n她：*别过脸* 谁、谁等你了">'+esc(CD.example||"")+'</textarea></div>'
+   +'<div class="fld"><label>世界观 / 场景</label><input type="text" id="ceSc" value="'+esc(CD.scenario||"")+'" placeholder="例：现代都市，我们是合租室友"></div>'
    +'<div class="sec">我的信息（每个角色单独一份）</div>'
-   +'<div style="display:flex;align-items:center;gap:12px;margin:6px 0 12px"><div class="av" id="ceMeAv" onclick="pickMeAv(\''+c.id+'\')" style="cursor:pointer'+(c.me&&c.me.avatar?";background-image:url("+img(c.me.avatar)+")":"")+'">'+(c.me&&c.me.avatar?"":"我的头像")+'</div><div style="flex:1"><input type="text" id="ceMeName" placeholder="我的昵称" value="'+esc((c.me&&c.me.name)||"")+'"></div></div>'
-   +'<div class="fld"><label>我的简介</label><input type="text" id="ceMeBio" value="'+esc((c.me&&c.me.bio)||"")+'" placeholder="例：22 岁，学生，容易失眠"></div>'
-   +'<div class="fld"><label>我和这个角色的关系</label><input type="text" id="ceMeRel" value="'+esc((c.me&&c.me.relation)||"")+'" placeholder="例：暗恋对象 / 上司 / 哥哥"></div>'
+   +'<div style="display:flex;align-items:center;gap:12px;margin:6px 0 12px"><div class="av" id="ceMeAv" onclick="pickMeAv()" style="cursor:pointer'+(CD.me.avatar?";background-image:url("+img(CD.me.avatar)+")":"")+'">'+(CD.me.avatar?"":"我的头像")+'</div><div style="flex:1"><input type="text" id="ceMeInfo" placeholder="例：22 岁学生，暗恋她，叫她阿满" value="'+esc(CD.me.info||"")+'"></div></div>'
    +'<div class="sec">挂载世界书</div><div>'+(books||'<span style="color:var(--sub);font-size:13px">还没有世界书，可先跳过</span>')+'</div>'
-   +'<div class="sec">聊天背景</div><div id="ceBg">'+bgPicker(c)+'</div>'
-   +'<button class="btnBig" onclick="saveCharAndNew(\''+c.id+'\','+(isNew?1:0)+')">保存并新建对话</button>'
-   +'<button class="btnBig ghost" onclick="saveChar(\''+c.id+'\','+(isNew?1:0)+')">仅保存，先不开对话</button>'
-   +'<button class="btnBig ghost" onclick="exportChar(\''+c.id+'\')">导出这个角色</button>'
-   +'<button class="btnBig warn" onclick="closePanel()">关闭</button>');
+   +'<div class="sec">聊天背景</div><div id="ceBg">'+bgPicker(CD)+'</div>'
+   +'<button class="btnBig" onclick="commitChar()">保存设定</button>'
+   +'<button class="btnBig ghost" onclick="closeChar()">关闭</button>');
   $$("#panel [data-b]").forEach(function(el){el.onclick=function(){el.classList.toggle("on")}});
 }
+function readForm(){
+  CD.name=($("#ceName").value||"").trim()||"未命名角色";
+  CD.persona=$("#cePersona").value;CD.example=$("#ceEx").value;CD.scenario=$("#ceSc").value;
+  CD.me.info=$("#ceMeInfo").value;
+  CD.books=$$("#panel [data-b].on").map(function(e){return e.dataset.b});
+  var sel=$("#panel [data-bg].on");
+  if(sel){CD.bg=CD.bg||{};CD.bg.type=sel.dataset.bg;CD.bg.img=CD.bg.img||"";
+    if(CD.bg.type==="img"&&!CD.bg.img){var self=CD;pickImage(function(d){imgPut("bg_"+uid(),d).then(function(id){self.bg.img=id;save()})},1400,.82)}
+  }
+  return CD;
+}
+function commitChar(){
+  if(!CD)return;
+  readForm();
+  if(CD_NEW){S.chars.push(CD);toast("已建好「"+CD.name+"」")}
+  else{
+    var tgt=charById(CD.id);
+    if(tgt){Object.keys(CD).forEach(function(k){tgt[k]=CD[k]});toast("已保存「"+CD.name+"」，之后的对话生效")}
+  }
+  save();CD=null;closePanel();
+  if(STACK[STACK.length-1].v!=="home")renderView(false);
+}
+function closeChar(){CD=null;closePanel();toast("已关闭，未保存修改")}
 function bgPicker(c){
   var b=c.bg||S.settings.chatBg||{type:"none"};
   var opts=[["none","跟随全局/纯色"],["wallpaper","用我的壁纸"],["img","相册上传一张"],["color","主题纯色"]];
   return '<div>'+opts.map(function(o){return '<span class="chip'+(b.type===o[0]?" on":"")+'" data-bg="'+o[0]+'">'+o[1]+'</span>'}).join("")+'</div>'
    +'<div id="ceBgImg" style="margin-top:8px">'+(b.type==="img"&&b.img?'<img src="'+img(b.img)+'" style="width:84px;border-radius:10px">':'<span style="color:var(--sub);font-size:13px">选「相册上传一张」后从相册选图</span>')+'</div>';
 }
-function pickAv(cid){var c=charById(cid)||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.avatar=id;save();toast("头像已换，接着填下面就行，不用重进");var el=$("#ceAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
-function pickMeAv(cid){var c=charById(cid);if(!c)return;c.me=c.me||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.me.avatar=id;save();toast("我的头像已换，不用重进");var el=$("#ceMeAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
-function saveChar(cid,isNew){
-  var c=isNew?{id:cid,me:{}}:charById(cid);if(!c)return;
-  c.name=($("#ceName").value||"").trim()||"未命名角色";
-  c.persona=$("#cePersona").value;c.example=$("#ceEx").value;c.scenario=$("#ceSc").value;c.greeting=$("#ceGreet").value;
-  c.me=c.me||{};c.me.name=$("#ceMeName").value;c.me.bio=$("#ceMeBio").value;c.me.relation=$("#ceMeRel").value;
-  c.books=$$("#panel [data-b].on").map(function(e){return e.dataset.b});
-  var sel=$("#panel [data-bg].on");if(sel){c.bg=c.bg||{};c.bg.type=sel.dataset.bg;
-    if(c.bg.type==="img"&&!c.bg.img){pickImage(function(d){imgPut("bg_"+uid(),d).then(function(id){c.bg.img=id;save();toast("聊天背景已设置")})},1400,.82)}
-  }
-  if(isNew)S.chars.push(c);
-  save();closePanel();toast("已保存「"+c.name+"」");
-  if(STACK[STACK.length-1].v!=="home")renderView(false);
-}
+function pickAv(){var c=CD||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.avatar=id;toast("头像已换，记得点保存设定");var el=$("#ceAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
+function pickMeAv(){var c=CD;if(!c)return;c.me=c.me||{};pickImage(function(d){imgPut("av_"+uid(),d).then(function(id){c.me.avatar=id;toast("我的头像已换，记得点保存设定");var el=$("#ceMeAv");if(el){el.style.backgroundImage="url("+img(id)+")";el.textContent=""}})},512,.82)}
 function exportChar(cid){
   var c=charById(cid);if(!c)return;
   var inc=S.sessions.filter(function(s){return s.charId===cid});
@@ -716,7 +732,7 @@ VIEWS.chat=function(sid){
    +'<div class="nav" style="background:transparent"><button class="btn" onclick="toHome()">'+svg("back")+'</button>'
    +'<div class="t">'+esc(s.title||c.name)+'</div><button class="btn" style="flex:0 0 44px" onclick="chatMore(\''+s.id+'\')">'+svg("more")+'</button></div>'
    +'<div class="msgs" id="msgs">'+msgsHtml(s,c)+'</div>'
-   +'<div class="comp"><textarea id="inp" rows="1" placeholder="发消息…（*动作* / \u201c台词\u201d）"></textarea><button class="send" id="sendBtn" onclick="doSend(\''+s.id+'\')">'+svg("send")+'</button></div></div>';
+   +'<div class="comp"><textarea id="inp" rows="1" placeholder="发消息…（回车换行，点右侧发送）"></textarea><button class="send" id="sendBtn" onclick="doSend(\''+s.id+'\')">'+svg("send")+'</button></div></div>';
 };
 VIEWS.chat.after=function(el,sid){
   var s=sessById(sid);if(!s||!s.msgs)return;
@@ -724,7 +740,6 @@ VIEWS.chat.after=function(el,sid){
   var ta=$("#inp");
   if(ta){
     ta.addEventListener("input",function(){ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px"});
-    ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();doSend(sid)}});
   }
   bindLP(el,"[data-m]",function(node){msgMenu(sid,node.dataset.m)});
 };
@@ -785,22 +800,40 @@ function msgMenu(sid,mid){
   var s=sessById(sid);if(!s)return;
   var i=s.msgs.map(function(m){return m.id}).indexOf(mid);if(i<0)return;
   var m=s.msgs[i],last=(i===s.msgs.length-1);
-  var it=[{t:"复制",k:"copy"},{t:"编辑这条",k:"edit"},{t:"删除这条",d:1,k:"del"}];
+  var it=[{t:"复制",k:"copy"},{t:"编辑这条（撤回后回到输入框改）",k:"edit"},{t:"删除这条及其后所有",d:1,k:"del"}];
   if(last&&m.role==="assistant"){it.push({t:"重新生成",k:"re"});it.push({t:"继续说完",k:"cont"})}
   if(last&&m.role==="user"&&!s._sent){it.push({t:"重发（让 TA 重新回）",k:"re"})}
   sheetMap({});
   sheet(it);
   sheet._m={
     copy:function(){copyText(m.content)},
-    edit:function(){panelEdit("编辑消息",m.content,function(v){m.content=v;save();repMsgs()})},
-    del:function(){s.msgs.splice(i,1);save();repMsgs()},
+    edit:function(){
+      s.msgs=s.msgs.slice(0,i);save();repMsgs();
+      var ta=$("#inp");
+      if(ta){ta.value=m.content;ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight)+"px";ta.focus();scrollBottom();}
+      toast("内容已放回输入框，改完点发送");
+    },
+    del:function(){s.msgs=s.msgs.slice(0,i);save();repMsgs();toast("已删除这条及其后的消息")},
     re:function(){var keep=s.msgs.slice(0,m.role==="assistant"?i:i+1);s.msgs=keep;save();repMsgs();var lu=keep.filter(function(x){return x.role==="user"}).pop();ask(s,lu?lu.content:"")},
-    cont:function(){var n={id:uid(),role:"assistant",content:m.content,ts:Date.now()};s.msgs.push(n);var keep=s.msgs.slice(0,s.msgs.length-1);
-      var c=charById(s.charId)||{};var ctx=buildCtx(c,{msgs:keep.filter(function(x){return !x.sys})},m.content);
-      ctx.push({role:"user",content:"（请接着上文最后一句继续写完，不要重复已有内容，不要开场白）"});
-      s.msgs=s.msgs.slice(0,s.msgs.length-1);BUSY=false;
-      aiCall(ctx,function(d){n.content+=d;var node=$('#msgs [data-m="'+n.id+'"] .bub');if(node)node.innerHTML=fmtBub(n.content);scrollBottom()})
-      .then(function(){BUSY=false;setSend("send");typing(false);save();repMsgs()}).catch(function(e){BUSY=false;setSend("send");typing(false);toast(e.message)})}
+    cont:function(){
+      var ctx=buildCtx(charById(s.charId)||{},{msgs:s.msgs.slice(0,i)},m.content);
+      ctx.push({role:"assistant",content:m.content});
+      ctx.push({role:"user",content:"（接着上文你最后一段继续写完，直接往下续写，不要重复已有内容，不要重新开场，不要道歉）"});
+      var n={id:uid(),role:"assistant",content:"",ts:Date.now()};
+      s.msgs.push(n);save();repMsgs();BUSY=true;setSend("stop");
+      aiCall(ctx,function(d){
+        n.content+=d;
+        var node=$('#msgs [data-m="'+n.id+'"] .bub');
+        if(node)node.innerHTML=fmtBub(n.content);else repMsgs();
+        scrollBottom();
+      }).then(function(){
+        BUSY=false;setSend("send");save();
+        if(!n.content){s.msgs=s.msgs.filter(function(x){return x.id!==n.id});toast("没返回内容，再试一次")}
+        repMsgs();
+      }).catch(function(e){
+        BUSY=false;setSend("send");s.msgs=s.msgs.filter(function(x){return x.id!==n.id});save();repMsgs();toast(e.message);
+      });
+    }
   };
 }
 function copyText(t){
@@ -817,7 +850,7 @@ function chatMore(sid){
     b:function(){closeSheet();bgPanel(c)},
     p:function(){closeSheet();previewLore(c,s)},
     sum:function(){closeSheet();panel('<h3 style="font-size:19px">前情摘要</h3><div style="margin:14px 0;line-height:1.7;white-space:pre-wrap;font-size:14.5px">'+esc(s.sum||"还没触发摘要（历史消息超过携带条数时才会生成）")+'</div><button class="btnBig" onclick="closePanel()">关闭</button>')},
-    txt:function(){closeSheet();dl((s.title||"会话")+".txt",s.msgs.map(function(m){return (m.role==="user"?((c.me&&c.me.name)||"我"):(c.name||"TA"))+"："+m.content}).join("\n\n"));toast("已导出")},
+    txt:function(){closeSheet();dl((s.title||"会话")+".txt",s.msgs.map(function(m){return (m.role==="user"?((c.me&&c.me.name)||meName(c)||"我"):(c.name||"TA"))+"："+m.content}).join("\n\n"));toast("已导出")},
     clr:function(){closeSheet();confirmDo("清空本会话全部消息？",function(){s.msgs=[];s.sum="";s.sumN=0;save();renderView(false)})}
   };
 }
@@ -973,7 +1006,7 @@ VIEWS.pomo=function(){
    +'<div class="ring" id="pRing" data-on="1" style="--p:'+(P.run?0:0)+'"><div class="in"><b id="pTxt">'+fmtMs(P.run?P.dur-(Date.now()-P.start-P.rest):cfg.focus*60000)+'</b><small id="pSub">'+(P.run?(P.phase==="focus"?"专注中":"休息中"):"准备开始")+'</small></div></div>'
    +'<div class="stat" style="justify-content:center"><div>今日 '+today.length+' 个</div><div>共 '+mins+' 分钟</div><div>累计 '+S.pomo.done.length+' 个</div></div>'
    +'<div class="fld"><label>任务（可选，会告诉陪伴的 TA）</label><input type="text" id="pTask" value="'+esc(P.task||"")+'" oninput="P.task=this.value"></div>'
-   +'<div class="fld"><label>陪伴角色</label><select id="pChar" onchange="P.charId=this.value">'+opts+'</select></div>'
+   +'<div class="fld"><label>陪伴角色</label><select id="pChar" onchange="P.charId=this.value;ballShow()">'+opts+'</select></div>'
    +'<div class="fld"><label>专注 / 休息 分钟</label><div style="display:flex;gap:10px"><input type="number" value="'+cfg.focus+'" onchange="pomoCfg().focus=Math.max(1,+this.value||25);save()"><input type="number" value="'+cfg.brk+'" onchange="pomoCfg().brk=Math.max(1,+this.value||5);save()"></div></div>'
    +(P.run?'<button class="btnBig warn" onclick="pomoDone(true)">中断这个番茄</button>'
           :'<button class="btnBig" onclick="pomoStart(\'focus\')">开始专注</button>'+(cfg.brk?'<button class="btnBig ghost" onclick="pomoStart(\'brk\')">先休息一下</button>':""))
@@ -1171,7 +1204,7 @@ function genDiary(ds,cid){
   var c=charById(cid);if(!c)return toast("先选一个角色");
   var ss=S.sessions.filter(function(s){return s.charId===cid});
   var lines=[];
-  ss.forEach(function(s){s.msgs.forEach(function(m){if(ymd(new Date(m.ts))===ds)lines.push((m.role==="user"?((c.me&&c.me.name)||"我"):(c.name||"TA"))+"："+String(m.content).replace(/[*"]/g,"").slice(0,220))})});
+  ss.forEach(function(s){s.msgs.forEach(function(m){if(ymd(new Date(m.ts))===ds)lines.push((m.role==="user"?((c.me&&c.me.name)||meName(c)||"我"):(c.name||"TA"))+"："+String(m.content).replace(/[*"]/g,"").slice(0,220))})});
   if(!lines.length)return toast(ds+" 没有和「"+c.name+"」的聊天记录");
   panel('<h3 style="font-size:19px">生成中…</h3><div style="color:var(--sub);font-size:13.5px;line-height:1.7;margin-top:10px">正在读这天的 '+lines.length+' 条对话，用 '+esc(c.name)+' 的视角写。</div>');
   var msgs=[{role:"system",content:"你写中文日记，第一人称，就是你（"+c.name+"）本人写的口吻。只写事实与心情，不解释、不客套、不出现「作为AI」之类的话。300 字以内，不要标题。"},
@@ -1296,9 +1329,10 @@ boot();
 </script>
 <script>
 "use strict";
+function setFs(v){S.settings.fs=v;applyTheme();save();renderView(false);toast("字号已切换")}
 function setFontMode(m){S.settings.font=(m==="sys"?"sys":"std");applyTheme();save();renderView(false);toast(m==="sys"?"已改为跟随系统字体":"已改为标准黑体")}
-function saveCharAndNew(cid,isNew){saveChar(cid,isNew);if(charById(cid))createSess(cid)}
-function addMenu(){sheet([{t:"新建角色",k:"nc"},{t:"新建对话（选已有角色）",k:"ns"}]);sheet._m={nc:function(){editChar("new")},ns:function(){newSess()}}}
+function addMenu(){editChar("new")}
+function newChatMenu(){sheet([{t:"新建角色",k:"nc"},{t:"新建对话（选已有角色）",k:"ns"}]);sheet._m={nc:function(){editChar("new")},ns:function(){newSess()}}}
 </script>
 </body>
 </html>
@@ -1369,8 +1403,11 @@ VIEWS.beautify=function(){
    +'<input type="color" value="'+s.color+'" style="margin-top:8px;height:42px" oninput="S.settings.color=this.value;applyTheme();save();this.previousElementSibling.innerHTML=\'<span class=\\\'swatch\\\'></span>\'+this.value" onchange="renderView(false)"></div></div></div>';
   h+='<div class="sec">显示</div><div class="card">'
    +'<div class="brow"><div class="mid"><div style="font-size:14.5px">深色模式</div></div><span class="chip'+(s.dark?" on":"")+'" onclick="S.settings.dark=!S.settings.dark;applyTheme();save();renderView(false)" style="margin:0">'+(s.dark?"开":"关")+'</span></div>'
-   +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字号 '+s.fs.toFixed(2)+'</div><input type="range" min="0.85" max="1.25" step="0.05" value="'+s.fs+'" oninput="S.settings.fs=+this.value;applyTheme();save()" style="margin-top:8px"></div></div>'
-   +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字体</div><div style="margin-top:7px"><span class="chip'+(s.font!=="sys"?" on":"")+'" onclick="setFontMode(\'std\')" style="margin:0 8px 0 0">标准黑体</span><span class="chip'+(s.font==="sys"?" on":"")+'" onclick="setFontMode(\'sys\')" style="margin:0">跟随系统</span></div><div style="font-size:11.5px;color:var(--sub);margin-top:6px">选标准黑体：网页固定用黑体，不受手机字体影响。选跟随系统：跟着手机系统字体走，你手机设的是手写体所以会变手写体</div></div></div>'
+   +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字号</div>'
+   +'<div style="margin-top:7px"><span class="chip'+(s.fs<0.97?" on":"")+'" onclick="setFs(0.9)" style="margin:0 8px 0 0">小</span>'
+   +'<span class="chip'+(Math.abs(s.fs-1)<0.03?" on":"")+'" onclick="setFs(1)" style="margin:0 8px 0 0">中</span>'
+   +'<span class="chip'+(s.fs>1.03?" on":"")+'" onclick="setFs(1.15)" style="margin:0">大</span></div></div></div>'
+   +'<div class="brow"><div class="mid"><div style="font-size:14.5px">字体（固定标准黑体）</div><div style="margin-top:7px"><span class="chip'+(s.font!=="sys"?" on":"")+'" onclick="setFontMode(\'std\')" style="margin:0 8px 0 0">标准黑体</span><span class="chip'+(s.font==="sys"?" on":"")+'" onclick="setFontMode(\'sys\')" style="margin:0">跟随系统</span></div><div style="font-size:11.5px;color:var(--sub);margin-top:6px">浏览器无法读取你手机主题里换的字体（那是系统界面专用），所以这里固定标准黑体；想要手写体效果，只能等内嵌字体文件</div></div></div>'
    +'<div class="brow"><div class="mid"><div style="font-size:14.5px">聊天气泡默认不透明度</div><input type="range" id="btA" min="0.35" max="1" step="0.05" value="'+((s.chatBg&&s.chatBg.alpha!=null)?s.chatBg.alpha:1)+'" style="margin-top:8px"></div></div>'
    +'</div>';
   h+='<div class="sec">桌面图标（每个都能换）</div><div class="card">'+APPS.map(function(a,i){
@@ -1380,10 +1417,6 @@ VIEWS.beautify=function(){
      +'<div class="m" style="font-size:11.5px;color:var(--sub);margin-top:5px">'+(cf.i?"已用自定义图":"默认图标")+' · 点头像可上传相册图片</div></div>'
      +'<div class="ops"><button class="mini" data-up="'+a.v+'">换图</button><button class="mini g" data-rs="'+a.v+'">还原</button></div></div>'}).join("")
    +'</div>';
-  h+='<div class="sec">手机主屏幕图标</div><div class="card"><div class="brow">'
-   +'<div class="box" data-up="__home" style="'+(s.homeIcon?("background-image:url("+img(s.homeIcon)+");background-size:cover"):"background:linear-gradient(160deg,#f6a8dd,#a06bf0)")+'">'+(s.homeIcon?"":svg("brush"))+'</div>'
-   +'<div class="mid"><div style="font-size:14px">添加到主屏幕时那个图标</div><div style="font-size:11.5px;color:var(--sub);margin-top:5px">说实话：安卓添加到主屏幕读的是服务器上的图标文件，这里改了不生效；iPhone 可能生效（需删掉旧图标后重新添加）</div></div>'
-   +'<div class="ops"><button class="mini" data-up="__home">换图</button><button class="mini g" data-rs="__home">还原</button></div></div></div>';
   h+='<button class="btnBig ghost" onclick="resetAllIcons()">全部图标和名称还原默认</button>'
    +'<div style="line-height:1.7;font-size:13px;color:var(--sub);padding:12px 4px">壁纸、图标、主题色都存在你这台设备里，跟着「设置 → 导出全部数据」一起备份。图标建议用正方形图，会自动居中裁切。</div></div>';
   return h;
@@ -1403,15 +1436,13 @@ VIEWS.beautify.after=function(el){
 function setIconFor(v){
   pickImage(function(d){
     imgPut("ic_"+uid(),d).then(function(id){
-      if(v==="__home"){S.settings.homeIcon=id;applyHomeIcon()}
-      else icoConf(v).i=id;
-      save();renderView(false);renderHome();toast(v==="__home"?"主屏幕图标已换（需重新添加到主屏幕）":"图标已换");
+      icoConf(v).i=id;
+      save();renderView(false);renderHome();toast("图标已换");
     });
   },420,.9);
 }
 function resetIconFor(v){
-  if(v==="__home"){S.settings.homeIcon="";applyHomeIcon()}
-  else{var cf=icoConf(v);cf.i="";cf.n=""}
+  var cf=icoConf(v);cf.i="";cf.n="" 
   save();renderView(false);renderHome();toast("已还原");
 }
 function resetAllIcons(){

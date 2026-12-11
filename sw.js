@@ -1,6 +1,6 @@
 // 迷你手机：网页版优先，离线兜底（保证你覆盖上传后手机上能立刻看到新版）
-const V='mp-v3';
-const SHELL=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+const V='mp-v4';
+const SHELL=['./','./index.html','./manifest.json','./icon-192-v2.png','./icon-512-v2.png','./icon-maskable-512-v2.png','./apple-touch-icon-v2.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function toCache(req){return fetch(req).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put(req,cp)).catch(()=>{});return r})}
