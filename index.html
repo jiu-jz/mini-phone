@@ -524,10 +524,15 @@ function pomoDone(broken){
 function ballShow(){
   var c=charById(P.charId),b=$("#ball");
   if(!b)return;
-  if(!P.run||!c||(STACK.length&&STACK[STACK.length-1].v==="pomo")){b.classList.remove("on");return}
+  if(!P.run||!c){b.classList.remove("on");return}
   if(c.avatar){b.style.backgroundImage="url("+img(c.avatar)+")";b.innerHTML='<div class="rp"></div>'}
   else{b.style.backgroundImage="";b.innerHTML='<div class="bk">'+esc((c.name||"T").slice(0,1))+'</div><div class="rp"></div>'}
   b.classList.add("on");
+  if(STACK.length&&STACK[STACK.length-1].v==="pomo"){
+    b.style.left=Math.max(4,window.innerWidth-68)+"px";
+    b.style.top=Math.round(Math.max(70,Math.min(130,window.innerHeight*0.15)))+"px";
+    bindBall();return;
+  }
   var pos=S.ballPos||(S.ballPos={});
   if(!pos.set){pos.x=window.innerWidth-72;pos.y=Math.round(window.innerHeight*0.72);pos.set=1}
   pos.x=Math.max(4,Math.min(window.innerWidth-60,pos.x));
@@ -569,7 +574,7 @@ document.addEventListener("visibilitychange",function(){
 /* ============ 通用 ============ */
 function charById(id){return S.chars.filter(function(c){return c.id===id})[0]}
 function sessById(id){return S.sessions.filter(function(s){return s.id===id})[0]}
-function lastTs(s){return s.msgs.length?s.msgs[s.msgs.length-1].ts:0}
+function lastTs(s){return s.msgs.length?s.msgs[s.msgs.length-1].ts:(s.created||0)}
 function fmtBub(t){
   var h=esc(t);
   h=h.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
@@ -594,10 +599,10 @@ VIEWS.chatlist=function(){
   var ss=S.sessions.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||lastTs(b)-lastTs(a)});
   var body=ss.length?'<div class="card">'+ss.map(function(s){
     var c=charById(s.charId)||{name:"（角色已删除）"};
-    var last=s.msgs.length?s.msgs[s.msgs.length-1].content.replace(/[*"\n]/g," "):"还没有消息";
+    var last=s.msgs.length?s.msgs[s.msgs.length-1].content.replace(/[*"\n]/g," "):"点进去就能开聊";
     return '<div class="row" data-s="'+s.id+'" data-lp="sess"><div style="position:relative">'+avatarTag(c)+
      (s.unread?'<i style="position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#ff3b30;display:block"></i>':"")+'</div>'+
-     '<div class="lab"><b>'+esc(s.title||c.name||"未命名")+(s.pinned?' <span class="tag">置顶</span>':"")+'</b><small>'+esc(last.slice(0,34))+'</small></div>'+
+     '<div class="lab"><b>'+esc(s.title||c.name||"未命名")+(s.pinned?' <span class="tag">置顶</span>':"")+(s.created&&Date.now()-s.created<120000?' <span class="tag">新</span>':"")+'</b><small>'+esc(last.slice(0,34))+'</small></div>'+
      '<span class="chev">'+svg("chev")+'</span></div>'}).join("")+'</div>'
    :'<div class="empty">还没有对话<br>先建一个角色，再开一段剧情</div>';
   return nav("聊天",'<div style="display:flex;flex:0 0 88px;justify-content:flex-end"><button class="btn" onclick="addMenu()">'+svg("plus")+'</button><button class="btn" style="width:auto;flex:0 0 auto;font-size:14px" onclick="go(\'chars\')">角色</button></div>')
@@ -627,10 +632,12 @@ function newSess(){
   sheet(items);
   S.chars.forEach(function(c,i){sheet._m["c"+i]=function(){createSess(c.id)}});
 }
-function createSess(cid){
-  var c=charById(cid);if(!c)return;
-  var s={id:uid(),charId:cid,title:c.name+" · 新剧情",pinned:false,unread:false,msgs:[]};
-  S.sessions.unshift(s);save();go("chat",s.id);
+function createSess(cid,keepView){
+  var c=charById(cid);if(!c)return null;
+  var s={id:uid(),charId:cid,title:c.name+" · 新剧情",pinned:false,unread:false,msgs:[],created:Date.now()};
+  S.sessions.unshift(s);save();
+  if(!keepView)go("chat",s.id);
+  return s;
 }
 /* ============ 角色管理 ============ */
 VIEWS.chars=function(){
@@ -694,13 +701,19 @@ function readForm(){
 function commitChar(){
   if(!CD)return;
   readForm();
-  if(CD_NEW){S.chars.push(CD);toast("已建好「"+CD.name+"」")}
-  else{
-    var tgt=charById(CD.id);
-    if(tgt){Object.keys(CD).forEach(function(k){tgt[k]=CD[k]});toast("已保存「"+CD.name+"」，之后的对话生效")}
+  var isNew=CD_NEW,nm=CD.name;
+  if(isNew){S.chars.push(CD)}
+  else{var tgt=charById(CD.id);if(tgt){Object.keys(CD).forEach(function(k){tgt[k]=CD[k]});nm=tgt.name}}
+  save();
+  CD=null;closePanel();
+  if(isNew){
+    createSess(S.chars[S.chars.length-1].id,true);
+    if(STACK.length&&STACK[STACK.length-1].v==="chatlist")renderView(false);else go("chatlist");
+    toast("「"+nm+"」建好了，在对话列表最上面，点进去就能聊");
+  }else{
+    if(STACK[STACK.length-1].v!=="home")renderView(false);
+    toast("「"+nm+"」设定已更新，下一条消息就按新设定来");
   }
-  save();CD=null;closePanel();
-  if(STACK[STACK.length-1].v!=="home")renderView(false);
 }
 function closeChar(){CD=null;closePanel();toast("已关闭，未保存修改")}
 function bgPicker(c){
@@ -1453,13 +1466,13 @@ function resetAllIcons(){
 </script>
 <style>
 .skgrid{display:grid;gap:5px;position:relative;padding-bottom:8px}
-.skhead{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--sub);line-height:1.35}
-.skhead em{font-style:normal;font-size:12.5px;color:var(--ink);opacity:.75}
+.skhead{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--sub);line-height:1.3}
+.skhead em{font-style:normal;font-size:11.5px;color:var(--ink);opacity:.75}
 .skhead.today{font-weight:700}
 .skhead.today em{opacity:1;color:var(--acc)}
-.sklabel{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;padding:3px 4px 0 0;font-size:13px;line-height:1.25}
-.sklabel b{font-size:13px;font-weight:600}
-.sklabel i{font-style:normal;font-size:9.5px;color:var(--sub);opacity:.9}
+.sklabel{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;padding:2px 2px 0 0;font-size:11px;line-height:1.1}
+.sklabel b{font-size:11.5px;font-weight:600}
+.sklabel i{font-style:normal;font-size:8px;color:var(--sub);opacity:.85;letter-spacing:-.2px}
 .skslot{border-radius:12px;background:rgba(128,128,140,.07)}
 body.dark .skslot{background:rgba(255,255,255,.05)}
 .skcard{position:relative;z-index:3;border-radius:12px;padding:6px 5px;overflow:hidden;cursor:pointer;
@@ -1510,7 +1523,7 @@ VIEWS.sched=function(){
   h+='<div class="abody" style="padding:0 8px calc(34px + env(safe-area-inset-bottom))">';
   h+='<div class="shtop"><b>'+today.getFullYear()+"/"+(today.getMonth()+1)+"/"+today.getDate()+'</b>'
    +'<span>第 '+(wk||"—")+' 周　'+wd+(offToday()?" · 今日停课":"")+'</span></div>';
-  var cols="46px repeat(7,1fr)",rows="30px repeat("+pr.length+",58px)";
+  var cols="26px repeat(7,1fr)",rows="28px repeat("+pr.length+",58px)";
   h+='<div class="skgrid" id="skGrid" style="grid-template-columns:'+cols+';grid-template-rows:'+rows+';--gA:'+ss.gA+'">';
   h+='<div style="grid-column:1;grid-row:1"></div>';
   for(var d=0;d<7;d++){
